@@ -7,19 +7,22 @@
 
 using namespace std;
 
-struct Room {
+struct Room
+{
     int roomID, capacity, occupied;
     string block, studentName;
 };
 
-class DynamicArray {
+class DynamicArray
+{
 private:
-    Room* rooms;
+    Room *rooms;
     int capacity, count;
 
-    void resize() {
+    void resize()
+    {
         capacity *= 2;
-        Room* temp = new Room[capacity];
+        Room *temp = new Room[capacity];
 
         for (int i = 0; i < count; i++)
             temp[i] = rooms[i];
@@ -29,17 +32,26 @@ private:
     }
 
 public:
-    DynamicArray() {
+    void appendRoom(int id, string block, int seats)
+    {
+        if (count == capacity)
+            resize();
+        rooms[count++] = {id, seats, 0, block, ""};
+    }
+    DynamicArray()
+    {
         capacity = 10;
         count = 0;
         rooms = new Room[capacity];
     }
 
-    ~DynamicArray() {
+    ~DynamicArray()
+    {
         delete[] rooms;
     }
 
-    bool insertRoom(int id, string block, int seats) {
+    bool insertRoom(int id, string block, int seats)
+    {
         if (searchRoom(id) != -1 || id <= 0 || seats <= 0)
             return false;
 
@@ -52,10 +64,12 @@ public:
         return true;
     }
 
-    bool loadFromCSV(string filename, int maxRooms) {
+    bool loadFromCSV(string filename, int maxRooms)
+    {
         ifstream file(filename);
 
-        if (!file.is_open()) {
+        if (!file.is_open())
+        {
             cout << "Cannot open dataset file.\n";
             return false;
         }
@@ -65,7 +79,8 @@ public:
 
         count = 0;
 
-        while (count < maxRooms && getline(file, line)) {
+        while (count < maxRooms && getline(file, line))
+        {
             stringstream ss(line);
 
             string id, block, seats, occupied;
@@ -96,7 +111,8 @@ public:
         return true;
     }
 
-    int searchRoom(int id) {
+    int searchRoom(int id)
+    {
         for (int i = 0; i < count; i++)
             if (rooms[i].roomID == id)
                 return i;
@@ -104,7 +120,8 @@ public:
         return -1;
     }
 
-    bool allocateRoom(int id, string student) {
+    bool allocateRoom(int id, string student)
+    {
         int i = searchRoom(id);
 
         if (i == -1 || rooms[i].occupied >= rooms[i].capacity)
@@ -116,7 +133,8 @@ public:
         return true;
     }
 
-    bool cancelAllocation(int id) {
+    bool cancelAllocation(int id)
+    {
         int i = searchRoom(id);
 
         if (i == -1 || rooms[i].occupied == 0)
@@ -130,7 +148,8 @@ public:
         return true;
     }
 
-    bool updateCapacity(int id, int seats) {
+    bool updateCapacity(int id, int seats)
+    {
         int i = searchRoom(id);
 
         if (i == -1 || seats <= 0 || seats < rooms[i].occupied)
@@ -140,7 +159,8 @@ public:
         return true;
     }
 
-    bool deleteRoom(int id) {
+    bool deleteRoom(int id)
+    {
         int i = searchRoom(id);
 
         if (i == -1 || rooms[i].occupied > 0)
@@ -153,7 +173,8 @@ public:
         return true;
     }
 
-    void displayRooms() {
+    void displayRooms()
+    {
         cout << "\nID\tBlock\tCapacity\tOccupied\n";
 
         for (int i = 0; i < count; i++)
@@ -164,14 +185,17 @@ public:
     }
 
     // Used by the benchmark: true if the room exists
-    bool contains(int id) {
+    bool contains(int id)
+    {
         return searchRoom(id) != -1;
     }
 
     // Prints one room for the interactive menu
-    bool printRoom(int id) {
+    bool printRoom(int id)
+    {
         int i = searchRoom(id);
-        if (i == -1) return false;
+        if (i == -1)
+            return false;
         cout << "Room " << rooms[i].roomID << " | " << rooms[i].block
              << " | Capacity " << rooms[i].capacity
              << " | Occupied " << rooms[i].occupied << endl;
@@ -179,11 +203,13 @@ public:
     }
 
     // Approximate bytes held by this structure
-    size_t memoryBytes() {
+    size_t memoryBytes()
+    {
         return capacity * sizeof(Room);
     }
 
-    int getCount() {
+    int getCount()
+    {
         return count;
     }
 };

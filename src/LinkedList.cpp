@@ -7,46 +7,66 @@
 
 using namespace std;
 
-struct ListNode {
+struct ListNode
+{
     int roomID, capacity, occupied;
     string block, studentName;
-    ListNode* next;
+    ListNode *next;
 };
 
-class LinkedList {
+class LinkedList
+{
 private:
-    ListNode* head;
-    ListNode* tail;
+    ListNode *head;
+    ListNode *tail;
     int count;
 
 public:
-    LinkedList() {
+    void appendRoom(int id, string block, int seats)
+    {
+        ListNode *node = new ListNode{id, seats, 0, block, "", NULL};
+
+        if (head == NULL)
+            head = tail = node;
+        else
+        {
+            tail->next = node;
+            tail = node;
+        }
+        count++;
+    }
+    LinkedList()
+    {
         head = NULL;
         tail = NULL;
         count = 0;
     }
 
-    ~LinkedList() {
-        ListNode* current = head;
+    ~LinkedList()
+    {
+        ListNode *current = head;
 
-        while (current != NULL) {
-            ListNode* temp = current;
+        while (current != NULL)
+        {
+            ListNode *temp = current;
             current = current->next;
             delete temp;
         }
     }
 
-    bool insertRoom(int id, string block, int seats) {
+    bool insertRoom(int id, string block, int seats)
+    {
         return insertRoom(id, block, seats, 0);
     }
 
-    bool insertRoom(int id, string block, int seats, int occupied) {
+    bool insertRoom(int id, string block, int seats, int occupied)
+    {
         if (id <= 0 || seats <= 0 ||
             occupied < 0 || occupied > seats ||
             searchRoom(id) != NULL)
             return false;
 
-        ListNode* temp = new ListNode;
+        ListNode *temp = new ListNode;
 
         temp->roomID = id;
         temp->block = block;
@@ -55,11 +75,13 @@ public:
         temp->studentName = "";
         temp->next = NULL;
 
-        if (head == NULL) {
+        if (head == NULL)
+        {
             head = temp;
             tail = temp;
         }
-        else {
+        else
+        {
             tail->next = temp;
             tail = temp;
         }
@@ -68,10 +90,12 @@ public:
         return true;
     }
 
-    bool loadFromCSV(string filename, int maxRooms) {
+    bool loadFromCSV(string filename, int maxRooms)
+    {
         ifstream file(filename);
 
-        if (!file.is_open()) {
+        if (!file.is_open())
+        {
             cout << "Cannot open dataset file.\n";
             return false;
         }
@@ -79,7 +103,8 @@ public:
         string line;
         getline(file, line);
 
-        while (count < maxRooms && getline(file, line)) {
+        while (count < maxRooms && getline(file, line))
+        {
             stringstream ss(line);
 
             string idText, block, capacityText, occupiedText;
@@ -102,10 +127,12 @@ public:
         return true;
     }
 
-    ListNode* searchRoom(int id) {
-        ListNode* current = head;
+    ListNode *searchRoom(int id)
+    {
+        ListNode *current = head;
 
-        while (current != NULL) {
+        while (current != NULL)
+        {
             if (current->roomID == id)
                 return current;
 
@@ -115,8 +142,9 @@ public:
         return NULL;
     }
 
-    bool allocateRoom(int id, string student) {
-        ListNode* room = searchRoom(id);
+    bool allocateRoom(int id, string student)
+    {
+        ListNode *room = searchRoom(id);
 
         if (room == NULL || room->occupied >= room->capacity)
             return false;
@@ -127,8 +155,9 @@ public:
         return true;
     }
 
-    bool cancelAllocation(int id) {
-        ListNode* room = searchRoom(id);
+    bool cancelAllocation(int id)
+    {
+        ListNode *room = searchRoom(id);
 
         if (room == NULL || room->occupied == 0)
             return false;
@@ -141,8 +170,9 @@ public:
         return true;
     }
 
-    bool updateCapacity(int id, int seats) {
-        ListNode* room = searchRoom(id);
+    bool updateCapacity(int id, int seats)
+    {
+        ListNode *room = searchRoom(id);
 
         if (room == NULL || seats <= 0 ||
             seats < room->occupied)
@@ -152,11 +182,13 @@ public:
         return true;
     }
 
-    bool deleteRoom(int id) {
-        ListNode* current = head;
-        ListNode* previous = NULL;
+    bool deleteRoom(int id)
+    {
+        ListNode *current = head;
+        ListNode *previous = NULL;
 
-        while (current != NULL && current->roomID != id) {
+        while (current != NULL && current->roomID != id)
+        {
             previous = current;
             current = current->next;
         }
@@ -181,12 +213,14 @@ public:
         return true;
     }
 
-    void displayRooms() {
+    void displayRooms()
+    {
         cout << "\nID\tBlock\tCapacity\tOccupied\n";
 
-        ListNode* current = head;
+        ListNode *current = head;
 
-        while (current != NULL) {
+        while (current != NULL)
+        {
             cout << current->roomID << "\t"
                  << current->block << "\t"
                  << current->capacity << "\t\t"
@@ -197,14 +231,17 @@ public:
     }
 
     // Used by the benchmark: true if the room exists
-    bool contains(int id) {
+    bool contains(int id)
+    {
         return searchRoom(id) != NULL;
     }
 
     // Prints one room for the interactive menu
-    bool printRoom(int id) {
-        ListNode* r = searchRoom(id);
-        if (r == NULL) return false;
+    bool printRoom(int id)
+    {
+        ListNode *r = searchRoom(id);
+        if (r == NULL)
+            return false;
         cout << "Room " << r->roomID << " | " << r->block
              << " | Capacity " << r->capacity
              << " | Occupied " << r->occupied << endl;
@@ -212,11 +249,13 @@ public:
     }
 
     // Approximate bytes held by this structure
-    size_t memoryBytes() {
+    size_t memoryBytes()
+    {
         return count * sizeof(ListNode);
     }
 
-    int getCount() {
+    int getCount()
+    {
         return count;
     }
 };
