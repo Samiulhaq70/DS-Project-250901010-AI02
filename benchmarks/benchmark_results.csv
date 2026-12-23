@@ -1,0 +1,25 @@
+Dataset Size,Data Structure,Input Order,Insertion Time (ms),Mixed Operations Time (ms),Approx Memory (MB),Successful Operations
+10000,Dynamic Array,Shuffled,18.821,1336.44,0.585938,7837
+10000,Singly Linked List,Shuffled,8.526,538.879,0.610352,7837
+10000,Binary Search Tree,Shuffled,23.209,27.933,0.648499,7837
+10000,Dynamic Array,Sorted,19.113,1647.04,0.585938,7837
+10000,Singly Linked List,Sorted,7.93,627.912,0.610352,7837
+10000,Binary Search Tree,Sorted,1055.31,772.202,0.648499,7837
+25000,Dynamic Array,Shuffled,56.313,3946.59,2.34375,8174
+25000,Singly Linked List,Shuffled,20.087,1258.96,1.52588,8174
+25000,Binary Search Tree,Shuffled,52.437,42.057,1.62125,8174
+25000,Dynamic Array,Sorted,52.722,3796.52,2.34375,8174
+25000,Singly Linked List,Sorted,25.112,1255.39,1.52588,8174
+25000,Binary Search Tree,Sorted,5159.56,1609.76,1.62125,8174
+50000,Dynamic Array,Shuffled,98.582,7097.41,4.6875,8224
+50000,Singly Linked List,Shuffled,48.588,2933.62,3.05176,8224
+50000,Binary Search Tree,Shuffled,94.972,30.15,3.24249,8224
+50000,Dynamic Array,Sorted,102.007,7061.16,4.6875,8224
+50000,Singly Linked List,Sorted,40.275,2907.32,3.05176,8224
+50000,Binary Search Tree,Sorted,33694,7999.11,3.24249,8224
+100000,Dynamic Array,Shuffled,268.073,26334.3,9.375,8315
+100000,Singly Linked List,Shuffled,76.563,12559.2,6.10352,8315
+100000,Binary Search Tree,Shuffled,281.067,48.304,6.48499,8315
+100000,Dynamic Array,Sorted,345.425,20330.4,9.375,8315
+100000,Singly Linked List,Sorted,80.297,9494.47,6.10352,8315
+100000,Binary Search Tree,Sorted,202220,11599.3,6.48499,8315
